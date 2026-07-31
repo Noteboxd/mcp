@@ -1,6 +1,6 @@
 // Change PACKAGE_NAME here if the package is ever published under a scope.
 export const PACKAGE_NAME = "noteboxd-mcp";
-export const PACKAGE_VERSION = "0.1.0";
+export const PACKAGE_VERSION = "0.1.1";
 
 // Public REST API origin. Override with NOTEBOXD_API_BASE_URL.
 export const DEFAULT_API_BASE_URL = "https://api.noteboxd.com";
