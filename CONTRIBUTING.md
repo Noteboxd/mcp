@@ -29,11 +29,12 @@ npm via Trusted Publishing (OIDC, no token) and to the official
 [MCP Registry](https://registry.modelcontextprotocol.io) via DNS auth.
 
 1. Bump the version in `package.json`, `server.json`, and `src/config.ts` (keep them equal).
-2. Commit, then tag and push:
+2. Commit and push, then push an annotated tag (push the tag explicitly — `git push --follow-tags` skips lightweight tags):
    ```bash
    git commit -am "release: vX.Y.Z"
-   git tag vX.Y.Z
-   git push --follow-tags
+   git push
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
    ```
 
 The workflow checks the tag matches the file versions before publishing.
