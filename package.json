@@ -1,7 +1,7 @@
 {
   "name": "@noteboxd/mcp",
-  "version": "0.1.1",
-  "mcpName": "io.github.noteboxd/mcp",
+  "version": "0.1.2",
+  "mcpName": "com.noteboxd/mcp",
   "description": "Model Context Protocol server for Noteboxd. Query fragrances, notes, accords, brands, perfumers, reviews, and charts from your AI assistant.",
   "publishConfig": {
     "access": "public"
