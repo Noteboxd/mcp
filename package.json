@@ -1,6 +1,6 @@
 {
   "name": "@noteboxd/mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "mcpName": "com.noteboxd/mcp",
   "description": "Fragrance & perfume MCP server and API client: query fragrances, notes, accords, brands, perfumers, reviews, and charts from Noteboxd.",
   "publishConfig": {
