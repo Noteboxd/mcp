@@ -24,11 +24,19 @@ This package only wraps public `api.noteboxd.com/v1` endpoints. Please keep it t
 
 ## Releasing
 
-1. Bump the version in `package.json`, `src/config.ts`, and `server.json`.
-2. `pnpm build`
-3. `npm publish`
-4. Update `server.json` in the MCP registry. Before submitting, add back the `$schema` field
-   (`https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json`).
+Releases are automated by `.github/workflows/release.yml` on a version tag. It publishes to
+npm via Trusted Publishing (OIDC, no token) and to the official
+[MCP Registry](https://registry.modelcontextprotocol.io) via DNS auth.
+
+1. Bump the version in `package.json`, `server.json`, and `src/config.ts` (keep them equal).
+2. Commit, then tag and push:
+   ```bash
+   git commit -am "release: vX.Y.Z"
+   git tag vX.Y.Z
+   git push --follow-tags
+   ```
+
+The workflow checks the tag matches the file versions before publishing.
 
 ## Issues
 
