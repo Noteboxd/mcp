@@ -1,0 +1,8 @@
+src/
+examples/
+.github/
+tsconfig.json
+.gitignore
+CONTRIBUTING.md
+*.log
+.DS_Store

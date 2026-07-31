@@ -1,0 +1,61 @@
+{
+  "name": "@noteboxd/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for Noteboxd. Query fragrances, notes, accords, brands, perfumers, reviews, and charts from your AI assistant.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "modelcontextprotocol",
+    "fragrance",
+    "perfume",
+    "cologne",
+    "noteboxd",
+    "ai",
+    "ai-tools",
+    "claude",
+    "llm"
+  ],
+  "license": "MIT",
+  "author": "Noteboxd",
+  "homepage": "https://github.com/noteboxd/mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noteboxd/mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/noteboxd/mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "noteboxd-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.34"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

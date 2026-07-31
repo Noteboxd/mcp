@@ -1,0 +1,25 @@
+{
+  "name": "io.github.noteboxd/mcp",
+  "description": "Query the Noteboxd fragrance encyclopedia (fragrances, notes, accords, brands, perfumers, reviews, and charts) from an AI assistant.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/noteboxd/mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registry_type": "npm",
+      "identifier": "@noteboxd/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environment_variables": [
+        {
+          "name": "NOTEBOXD_API_KEY",
+          "description": "Noteboxd API key (nb_live_...). Create one free at https://developers.noteboxd.com",
+          "is_required": true,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}
