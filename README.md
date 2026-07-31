@@ -132,7 +132,7 @@ See [`examples/`](./examples) for runnable code: curl, TypeScript, and Python.
 
 The server is free and open source. API usage follows your Noteboxd developer plan: a free tier
 (50 calls/day), then pay-as-you-go per call. Most reads are $0.01; the AI tools cost a few cents.
-See [developers.noteboxd.com/pricing](https://developers.noteboxd.com/pricing).
+See [developers.noteboxd.com/#pricing](https://developers.noteboxd.com/#pricing).
 
 ## License
 
