@@ -1,7 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.noteboxd/mcp",
-  "description": "Query the Noteboxd fragrance encyclopedia (fragrances, notes, brands, reviews, and charts).",
+  "title": "Fragrance & Perfume MCP (Noteboxd)",
+  "description": "Fragrance & perfume MCP: search fragrances, notes, accords, brands, perfumers, reviews & charts.",
   "repository": {
     "url": "https://github.com/noteboxd/mcp",
     "source": "github"

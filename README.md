@@ -1,9 +1,9 @@
-# Noteboxd MCP
+# Noteboxd Fragrance & Perfume MCP
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI assistant
-(Claude, ChatGPT, Cursor, and other MCP clients) query the
-[Noteboxd](https://www.noteboxd.com) fragrance encyclopedia: fragrances, notes, accords,
-brands, perfumers, community reviews, and charts.
+A [Model Context Protocol](https://modelcontextprotocol.io) server (and API) for **fragrance and
+perfume** data. Connect Claude, ChatGPT, Cursor, or any MCP client to the
+[Noteboxd](https://www.noteboxd.com) fragrance encyclopedia: fragrances, notes, accords, brands,
+perfumers, community reviews, and charts.
 
 [![npm version](https://img.shields.io/npm/v/@noteboxd/mcp?color=2b54d4)](https://www.npmjs.com/package/@noteboxd/mcp)
 [![license](https://img.shields.io/npm/l/@noteboxd/mcp?color=2b54d4)](./LICENSE)
