@@ -8,17 +8,20 @@ BASE="${NOTEBOXD_API_BASE_URL:-https://api.noteboxd.com}"
 AUTH=(-H "Authorization: Bearer ${NOTEBOXD_API_KEY}")
 
 echo "# Universal search for 'oud'"
-curl -s "${AUTH[@]}" "${BASE}/v1/search?q=oud&limit=5"
+curl --fail-with-body -sS "${AUTH[@]}" "${BASE}/v2/search?q=oud&limit=5"
 echo
 
 echo "# Woody fragrances (filtered browse, cursor paginated)"
-curl -s "${AUTH[@]}" "${BASE}/v1/fragrances?note=oud&limit=5"
+curl --fail-with-body -sS "${AUTH[@]}" "${BASE}/v2/fragrances?note=oud&limit=5"
 echo
 
 echo "# A note profile"
-curl -s "${AUTH[@]}" "${BASE}/v1/notes/oud"
+curl --fail-with-body -sS "${AUTH[@]}" "${BASE}/v2/notes/oud"
 echo
 
-echo "# Trending right now"
-curl -s "${AUTH[@]}" "${BASE}/v1/trending?limit=5"
-echo
+# Trending is paid-only; opt in rather than unexpectedly consuming paid allowance.
+if [[ "${NOTEBOXD_RUN_PAID_EXAMPLES:-0}" == "1" ]]; then
+  echo "# Trending fragrance and note snapshot ($0.030/call)"
+  curl --fail-with-body -sS "${AUTH[@]}" "${BASE}/v2/trending?fragrances=5&notes=5"
+  echo
+fi

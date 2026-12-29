@@ -4,7 +4,7 @@ Search + fetch a fragrance profile from the public Noteboxd API in Python.
     NOTEBOXD_API_KEY=nb_live_... python examples/python/quickstart.py oud
 
 Uses only the standard library (urllib) so there are no dependencies to install.
-Get a free key at https://developers.noteboxd.com
+Verify your account and accept v2 terms at https://developers.noteboxd.com
 """
 
 import json
@@ -32,7 +32,7 @@ def api(path: str) -> dict:
 def main() -> None:
     query = sys.argv[1] if len(sys.argv) > 1 else "oud"
 
-    results = api(f"/v1/search?q={urllib.parse.quote(query)}&type=fragrance&limit=5")
+    results = api(f"/v2/search?q={urllib.parse.quote(query)}&type=fragrances&limit=5")
     hits = results.get("data", [])
     if not hits:
         print(f"No fragrances found for {query!r}.")
@@ -40,11 +40,11 @@ def main() -> None:
 
     print(f"Top matches for {query!r}:")
     for hit in hits:
-        print(f"  • {hit.get('name')}  ({hit.get('slug')})")
+        print(f"  • {hit.get('name')}  ({hit.get('subtitle') or hit.get('id')})")
 
     first_id = hits[0].get("id")
     if first_id:
-        profile = api(f"/v1/fragrances/{urllib.parse.quote(first_id)}").get("data", {})
+        profile = api(f"/v2/fragrances/{urllib.parse.quote(first_id, safe='')}").get("data", {})
         print(f"\nProfile: {profile.get('name')}")
         print(f"  community score: {profile.get('communityScore')}")
         print(f"  family: {profile.get('familyPrimary')}")

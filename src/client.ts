@@ -32,6 +32,7 @@ export class NoteboxdClient {
   }
 
   async request<T = unknown>(path: string, opts: RequestOptions = {}): Promise<T> {
+    if (!path.startsWith("/v2/")) throw new NoteboxdApiError(0, "UNSUPPORTED_VERSION", "This client only supports API v2");
     const url = new URL(`${this.baseUrl}${path}`);
     if (opts.query) {
       for (const [k, v] of Object.entries(opts.query)) {
@@ -53,6 +54,7 @@ export class NoteboxdClient {
     try {
       res = await fetch(url, {
         method,
+        redirect: "error",
         headers,
         body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       });
@@ -76,6 +78,9 @@ export class NoteboxdClient {
       throw new NoteboxdApiError(res.status, code, message);
     }
 
+    if (json === undefined || json === null || typeof json !== "object") {
+      throw new NoteboxdApiError(res.status, "INVALID_RESPONSE", "Expected a JSON API v2 response; no data was returned.");
+    }
     return json as T;
   }
 }

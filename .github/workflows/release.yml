@@ -43,8 +43,19 @@ jobs:
             exit 1
           fi
 
-      - name: Install dependencies
-        run: npm install
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install locked dependencies
+        run: pnpm install --ignore-workspace --frozen-lockfile
+
+      - name: Verify local package before publishing
+        run: |
+          pnpm typecheck
+          pnpm test
+          node --input-type=module -e 'import fs from "node:fs"; import { PACKAGE_VERSION } from "./dist/config.js"; const pkg=JSON.parse(fs.readFileSync("package.json")); const server=JSON.parse(fs.readFileSync("server.json")); if (pkg.version !== PACKAGE_VERSION || pkg.version !== server.packages[0].version) process.exit(1)'
+          npm pack --dry-run
 
       - name: Upgrade npm (Trusted Publishing requires npm >= 11.5)
         run: npm install -g npm@latest
