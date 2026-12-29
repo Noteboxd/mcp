@@ -2,24 +2,24 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.noteboxd/mcp",
   "title": "Fragrance & Perfume MCP (Noteboxd)",
-  "description": "Fragrance & perfume MCP: search fragrances, notes, accords, brands, perfumers, reviews & charts.",
+  "description": "Perfume MCP: local API v2 search, notes, accords, brands, perfumers, reviews & charts; hosted OAuth.",
   "repository": {
     "url": "https://github.com/noteboxd/mcp",
     "source": "github"
   },
-  "version": "0.1.4",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@noteboxd/mcp",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "NOTEBOXD_API_KEY",
-          "description": "Noteboxd API key (nb_live_...). Create one free at https://developers.noteboxd.com",
+          "description": "Noteboxd API key (nb_live_...). Verify account and accept v2 terms at https://developers.noteboxd.com",
           "format": "string",
           "isRequired": true,
           "isSecret": true

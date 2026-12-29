@@ -1,8 +1,8 @@
 {
   "name": "@noteboxd/mcp",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "mcpName": "com.noteboxd/mcp",
-  "description": "Fragrance & perfume MCP server and API client: query fragrances, notes, accords, brands, perfumers, reviews, and charts from Noteboxd.",
+  "description": "Read-only fragrance & perfume MCP server and Noteboxd commercial API v2 client: search fragrances, notes, accords, brands, perfumers, reviews, and charts.",
   "publishConfig": {
     "access": "public"
   },
@@ -58,7 +58,8 @@
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

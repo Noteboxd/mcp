@@ -16,19 +16,25 @@ Once connected, you can ask things like:
 
 The assistant answers from Noteboxd's data instead of guessing.
 
-## Quickstart
+## Choose hosted or local
 
-1. Create an API key at [developers.noteboxd.com](https://developers.noteboxd.com). The free tier is 50 calls/day and needs no card.
+**Recommended for most people:** connect directly to the [hosted Noteboxd MCP](https://mcp.noteboxd.com/) at `https://mcp.noteboxd.com/mcp` using OAuth. No local installer or developer API key is required for personal MCP sign-in. See [hosted MCP clients and plan limits](https://docs.noteboxd.com/mcp/clients).
+
+This repository is the **local read-only stdio server** for developers who want to use a developer API key. Version `0.2.0` and later use the commercial **API v2**. Upgrade before the December 31, 2026 API v1 retirement; older versions use API v1. Hosted MCP and local REST-backed MCP have different tools and allowances.
+
+## Quickstart (local)
+
+1. Verify your developer account at [developers.noteboxd.com](https://developers.noteboxd.com), accept the [v2 API terms](https://www.noteboxd.com/legal/api-terms) and create a key. Free evaluation supports selected endpoints; see pricing below.
 2. Add the server to your MCP client (see below).
 3. Ask your assistant about fragrance.
 
 ```bash
-NOTEBOXD_API_KEY=nb_live_your_key npx -y @noteboxd/mcp
+NOTEBOXD_API_KEY=nb_live_your_key npx -y @noteboxd/mcp@latest
 ```
 
 ## Install
 
-Every client uses the same command (`npx -y @noteboxd/mcp`) with your key in `NOTEBOXD_API_KEY`.
+Every client uses the same command (`npx -y @noteboxd/mcp@latest`) with your key in `NOTEBOXD_API_KEY`.
 
 ### Claude Desktop / Claude Code
 
@@ -39,7 +45,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "noteboxd": {
       "command": "npx",
-      "args": ["-y", "@noteboxd/mcp"],
+      "args": ["-y", "@noteboxd/mcp@latest"],
       "env": { "NOTEBOXD_API_KEY": "nb_live_your_key" }
     }
   }
@@ -48,7 +54,7 @@ Add to `claude_desktop_config.json`:
 
 ### Cursor
 
-[![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=noteboxd&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBub3RlYm94ZC9tY3AiXSwiZW52Ijp7Ik5PVEVCT1hEX0FQSV9LRVkiOiJuYl9saXZlX1lPVVJfS0VZIn19)
+[![Add to Cursor](https://img.shields.io/badge/Add%20to-Cursor-000000)](cursor://anysphere.cursor-deeplink/mcp/install?name=noteboxd&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBub3RlYm94ZC9tY3BAbGF0ZXN0Il0sImVudiI6eyJOT1RFQk9YRF9BUElfS0VZIjoibmJfbGl2ZV95b3VyX2tleSJ9fQ==)
 
 Then set your real key. Or add the JSON block above to `~/.cursor/mcp.json`.
 
@@ -59,7 +65,7 @@ Then set your real key. Or add the JSON block above to `~/.cursor/mcp.json`.
   "servers": {
     "noteboxd": {
       "command": "npx",
-      "args": ["-y", "@noteboxd/mcp"],
+      "args": ["-y", "@noteboxd/mcp@latest"],
       "env": { "NOTEBOXD_API_KEY": "nb_live_your_key" }
     }
   }
@@ -74,28 +80,27 @@ open-source option.
 
 ## Tools
 
-All tools are read-only and return JSON. Each call is authenticated with your key and counts
-against your Noteboxd developer plan (the free tier covers 50 calls/day).
+All tools are read-only, return the actual API v2 JSON unchanged (including errors, pagination and signed image URLs), and perform a single request per invocation. The SDK does not automatically fetch more records, retry requests or cache data. API requests may consume your developer allowance or prepaid balance; read-only does not mean free. Paid-only tools below require eligible paid usage or granted credits. Use the hosted alternative for personal account tools.
 
 ### Search and discovery
 | Tool | Description |
 | --- | --- |
-| `search` | Search across fragrances, brands, notes, perfumers, collections |
-| `search_fragrances` | Filter fragrances by query, brand, note, family, or price range |
-| `trending` | Trending searches and most-worn fragrances |
-| `list_charts`, `get_chart` | Chart rankings and leaderboards |
+| `search` | Keyword hits across fragrances, brands, notes, perfumers |
+| `search_fragrances` | Filter fragrances by brand, note(s), family, accord(s); cursor and response views |
+| `trending` | Trending fragrances and notes (paid-only) |
+| `list_charts`, `get_chart` | Chart index (free evaluation), individual leaderboard (paid-only) |
 
 ### Fragrances
 | Tool | Description |
 | --- | --- |
-| `get_fragrance` | Full profile: notes, accords, perfumer, community score |
-| `get_fragrance_reviews` | Paginated community reviews |
-| `get_similar_fragrances` | Fragrances with a similar accord profile |
-| `get_wearing_stats` | Wearing counts over recent windows |
-| `compare_fragrances` | Two fragrances compared side by side |
-| `get_review_digest` | Short summary of a fragrance's reviews |
-| `batch_get_fragrances` | Up to 50 fragrances by id in one call |
-| `enrich_fragrance` | Profile plus notes, accords, reviews, and similar in one call |
+| `get_fragrance` | Profile with response views; default detailed |
+| `get_fragrance_reviews` | Up to 5 top helpful community reviews (paid-only) |
+| `get_similar_fragrances` | Similar fragrances, with explanations (paid-only) |
+| `get_wearing_stats` | Wearing counts and performance votes, with privacy suppression (paid-only) |
+| `compare_fragrances` | Two fragrances compared, with optional AI prose (paid-only) |
+| `get_review_digest` | Short AI summary of a fragrance's reviews, if available (paid-only) |
+| `batch_get_fragrances` | Up to 100 fragrances by id or slug in one call (paid-only) |
+| `enrich_fragrance` | Profile, votes, similar and up to 5 top reviews (paid-only) |
 
 ### Brands, perfumers, notes
 | Tool | Description |
@@ -103,7 +108,20 @@ against your Noteboxd developer plan (the free tier covers 50 calls/day).
 | `get_brand`, `list_brand_fragrances` | Brand profile and catalogue |
 | `get_perfumer` | Perfumer profile and top creations |
 | `list_notes`, `get_note` | Browse notes and single-note profiles |
-| `list_accords` | List accord families |
+| `list_accords`, `get_accord` | Cursor-paginated accords and accord details |
+
+### Upgrading from 0.1.x
+
+Restart your MCP client and refresh its tool definitions after installing the new package. The 19 existing tool names remain, and `get_accord` is new. The API v2 response shape and inputs differ:
+
+- `search`: use `type=fragrances`, `brands`, `notes`, `perfumers` or `all`; legacy singular entity types are translated. Collection search is unavailable. Search hits use `id` (entity slug for non-fragrance results) rather than a guaranteed `slug` field.
+- `search_fragrances`: provide at least one structured filter. API v2 has no combined keyword or price filter; use `search` for keyword lookup. Legacy `q`/`price_range` arguments are rejected rather than silently ignored. Notes and accords support up to five comma-separated slugs and `note_mode`/`accord_mode` (`all` or `any`).
+- `get_fragrance_reviews`: no paginated archive; returns up to 5 top reviews. `page=1` is tolerated; later pages are rejected. Display each author's username and the provided Noteboxd attribution.
+- `get_similar_fragrances`: request 1–20; the engine may return at most 12. Similarity is a score (not a verified match percentage).
+- `list_brand_fragrances`, `search_fragrances`, `list_notes`, `list_accords`: use the returned `pagination.nextCursor` unchanged. Brand page numbers beyond 1 and custom note sorting are unavailable; the tool rejects those legacy options before making an API request. Notes and accords use slug order.
+- `trending`: separate `fragrances` and `notes` counts (1–20); the old `limit` sets both if no explicit count is given.
+- `enrich_fragrance`: `review_limit` is 0–5; `0` avoids review charges. `batch_get_fragrances`: match results by id/slug, not position, and inspect `notFound`.
+- `get_fragrance` defaults to `detailed`; list and batch default to `basic`. Select `identity`, `tile` or `header` when suitable. Brand, perfumer and note details retain the nested `data.data` envelope in default `full` view and differ in projected views. See [the v2 API reference](https://docs.noteboxd.com/api-reference/overview).
 
 ## Configuration
 
@@ -117,11 +135,11 @@ You can also pass the key with `--api-key nb_live_...`.
 ## How it works
 
 This is a thin local server. It speaks MCP to your client over stdio and forwards each tool call
-to `api.noteboxd.com/v1` using your key. It stores no data and holds no credentials beyond the key
+to `api.noteboxd.com/v2` using your key. It stores no data and holds no credentials beyond the key
 you provide.
 
 ```
-AI client  --stdio-->  noteboxd-mcp  --HTTPS + your key-->  api.noteboxd.com/v1
+AI client  --stdio-->  noteboxd-mcp  --HTTPS + your key-->  api.noteboxd.com/v2
 ```
 
 ## Examples
@@ -130,9 +148,9 @@ See [`examples/`](./examples) for runnable code: curl, TypeScript, and Python.
 
 ## Pricing
 
-The server is free and open source. API usage follows your Noteboxd developer plan: a free tier
-(50 calls/day), then pay-as-you-go per call. Most reads are $0.01; the AI tools cost a few cents.
-See [developers.noteboxd.com/#pricing](https://developers.noteboxd.com/#pricing).
+The package is free and open source. API usage is not automatically free: Free evaluation has a 2 requests/second and 50 requests/day limit for API v2, a combined 500 calls/month Free cap across API and MCP, distinct-record quotas, and selected endpoints only. Paid-only operations include similarity, top reviews, wearing stats, comparisons, AI review digests, batch lookups, enrichment, trending and individual chart leaderboards. Search, fragrance views and taxonomy have per-result or per-record pricing. Check [live OpenAPI pricing](https://api.noteboxd.com/v2/openapi.json), [developer pricing](https://developers.noteboxd.com/#pricing) and [limits](https://docs.noteboxd.com/concepts/rate-limits); do not assume all tools cost one flat fee.
+
+Images are display-only signed URLs: preserve the full URL, including `exp` and `sig`, do not strip expiration/signature or rehost images, and refresh using the API within your plan's cache window. The local server has no persistent cache or conditional revalidation; each invocation makes a new request. See [licensing and images](https://docs.noteboxd.com/concepts/licensing-and-images) and [API terms](https://www.noteboxd.com/legal/api-terms). Never put your API key in browser code or share it with an untrusted API origin.
 
 ## License
 

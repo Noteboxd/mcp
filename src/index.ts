@@ -25,7 +25,7 @@ async function main(): Promise<void> {
     process.stderr.write(
       `${PACKAGE_NAME}: no API key provided.\n` +
         `Set NOTEBOXD_API_KEY or pass --api-key <key>.\n` +
-        `Create a free key at ${DEVELOPER_PORTAL_URL}\n`,
+        `Verify your account, accept API v2 terms, and create a free key at ${DEVELOPER_PORTAL_URL}\n`,
     );
     process.exit(1);
   }

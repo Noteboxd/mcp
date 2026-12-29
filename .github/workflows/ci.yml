@@ -19,4 +19,5 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --ignore-workspace --frozen-lockfile
       - run: pnpm typecheck
-      - run: pnpm build
+      - run: pnpm test
+      - run: npm pack --dry-run
