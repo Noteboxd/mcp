@@ -20,7 +20,7 @@ The assistant answers from Noteboxd's data instead of guessing.
 
 **Recommended for most people:** connect directly to the [hosted Noteboxd MCP](https://mcp.noteboxd.com/) at `https://mcp.noteboxd.com/mcp` using OAuth. No local installer or developer API key is required for personal MCP sign-in. See [hosted MCP clients and plan limits](https://docs.noteboxd.com/mcp/clients).
 
-This repository is the **local read-only stdio server** for developers who want to use a developer API key. Version `0.2.0` and later use the commercial **API v2**. Upgrade before the December 31, 2026 API v1 retirement; older versions use API v1. Hosted MCP and local REST-backed MCP have different tools and allowances.
+This repository is the **local read-only stdio server** for developers who want to use a developer API key. Version `0.2.1` and later use the commercial **API v2**. Upgrade before the December 31, 2026 API v1 retirement; older versions use API v1. Hosted MCP and local REST-backed MCP have different tools and allowances.
 
 ## Quickstart (local)
 
