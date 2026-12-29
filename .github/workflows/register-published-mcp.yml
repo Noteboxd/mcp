@@ -1,0 +1,68 @@
+name: Register published MCP package
+
+# Manual recovery for npm releases that succeeded before registry propagation.
+# This workflow never publishes to npm or modifies tags.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Published npm version (X.Y.Z)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v${{ inputs.version }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check npm visibility and tag provenance
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          curl -fsSL --max-time 30 "https://registry.npmjs.org/@noteboxd%2fmcp/$VERSION" > "$RUNNER_TEMP/npm-release.json"
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import { execFileSync } from "node:child_process";
+          const npm = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/npm-release.json"));
+          const pkg = JSON.parse(fs.readFileSync("package.json"));
+          const server = JSON.parse(fs.readFileSync("server.json"));
+          const version = process.env.VERSION;
+          if (npm.name !== "@noteboxd/mcp" || npm.version !== version ||
+              pkg.version !== version || server.version !== version ||
+              server.name !== "com.noteboxd/mcp" ||
+              server.packages[0].identifier !== "@noteboxd/mcp" ||
+              server.packages[0].version !== version ||
+              npm.gitHead !== execFileSync("git", ["rev-parse", "HEAD"], {encoding: "utf8"}).trim() ||
+              npm.repository?.url !== "git+https://github.com/Noteboxd/mcp.git" ||
+              !npm.dist?.attestations?.provenance) {
+            throw new Error("Published package does not match the tagged, attested release");
+          }
+          NODE
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+      - name: Publish to MCP Registry (DNS auth)
+        env:
+          MCP_DNS_PRIVATE_KEY: ${{ secrets.MCP_DNS_PRIVATE_KEY }}
+        run: |
+          mcp-publisher login dns --domain noteboxd.com --private-key "$MCP_DNS_PRIVATE_KEY"
+          mcp-publisher publish
