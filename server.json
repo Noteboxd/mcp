@@ -4,15 +4,15 @@
   "title": "Fragrance & Perfume MCP (Noteboxd)",
   "description": "Perfume MCP: local API v2 search, notes, accords, brands, perfumers, reviews & charts; hosted OAuth.",
   "repository": {
-    "url": "https://github.com/noteboxd/mcp",
+    "url": "https://github.com/Noteboxd/mcp",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.2.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@noteboxd/mcp",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "transport": {
         "type": "stdio"
       },

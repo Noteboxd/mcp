@@ -20,6 +20,6 @@ test('compiled stdio executable authenticates a single local v2 call and lists t
     assert.equal((await client.listTools()).tools.length,20);
     const result=await client.callTool({name:'search',arguments:{q:'oud',type:'fragrances'}});
     assert.deepEqual(JSON.parse(result.content[0].text),body);
-    assert.deepEqual(calls,[{url:'/v2/search?q=oud&type=fragrances',authorization:'Bearer fixture-local',userAgent:'noteboxd-mcp/0.2.0'}]);
+    assert.deepEqual(calls,[{url:'/v2/search?q=oud&type=fragrances',authorization:'Bearer fixture-local',userAgent:'noteboxd-mcp/0.2.1'}]);
   } finally {await client.close(); await new Promise(resolve=>http.close(resolve));}
 });

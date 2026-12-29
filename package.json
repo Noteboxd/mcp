@@ -1,6 +1,6 @@
 {
   "name": "@noteboxd/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mcpName": "com.noteboxd/mcp",
   "description": "Read-only fragrance & perfume MCP server and Noteboxd commercial API v2 client: search fragrances, notes, accords, brands, perfumers, reviews, and charts.",
   "publishConfig": {
@@ -31,13 +31,13 @@
   ],
   "license": "MIT",
   "author": "Noteboxd",
-  "homepage": "https://github.com/noteboxd/mcp#readme",
+  "homepage": "https://github.com/Noteboxd/mcp#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/noteboxd/mcp.git"
+    "url": "git+https://github.com/Noteboxd/mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/noteboxd/mcp/issues"
+    "url": "https://github.com/Noteboxd/mcp/issues"
   },
   "type": "module",
   "bin": {
