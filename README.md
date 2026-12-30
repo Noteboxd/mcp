@@ -1,7 +1,7 @@
-# Noteboxd Fragrance & Perfume MCP
+# Noteboxd Perfume MCP
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server (and API) for **fragrance and
-perfume** data. Connect Claude, ChatGPT, Cursor, or any MCP client to the
+A [Model Context Protocol](https://modelcontextprotocol.io) server (and API) for **perfume and
+fragrance** data. Connect Claude, ChatGPT, Cursor, or any MCP client to the
 [Noteboxd](https://www.noteboxd.com) fragrance encyclopedia: fragrances, notes, accords, brands,
 perfumers, community reviews, and charts.
 
@@ -18,7 +18,7 @@ The assistant answers from Noteboxd's data instead of guessing.
 
 ## Choose hosted or local
 
-**Recommended for most people:** connect directly to the [hosted Noteboxd MCP](https://mcp.noteboxd.com/) at `https://mcp.noteboxd.com/mcp` using OAuth. No local installer or developer API key is required for personal MCP sign-in. See [hosted MCP clients and plan limits](https://docs.noteboxd.com/mcp/clients).
+**Recommended for most people:** connect directly to the [hosted Noteboxd Perfume MCP](https://mcp.noteboxd.com/) at `https://mcp.noteboxd.com/mcp` using OAuth. No local installer or developer API key is required for personal MCP sign-in. See [hosted MCP clients and plan limits](https://docs.noteboxd.com/mcp/clients).
 
 This repository is the **local read-only stdio server** for developers who want to use a developer API key. Version `0.2.1` and later use the commercial **API v2**. Upgrade before the December 31, 2026 API v1 retirement; older versions use API v1. Hosted MCP and local REST-backed MCP have different tools and allowances.
 
@@ -74,7 +74,7 @@ Then set your real key. Or add the JSON block above to `~/.cursor/mcp.json`.
 
 ### Hosted alternative
 
-Noteboxd also runs a hosted MCP server at `https://mcp.noteboxd.com/mcp` (Streamable HTTP, with
+Noteboxd also runs the hosted Perfume MCP server at `https://mcp.noteboxd.com/mcp` (Streamable HTTP, with
 OAuth sign-in) if you would rather not run anything locally. This package is the local,
 open-source option.
 
