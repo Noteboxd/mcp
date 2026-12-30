@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.noteboxd/mcp",
-  "title": "Fragrance & Perfume MCP (Noteboxd)",
-  "description": "Perfume MCP: local API v2 search, notes, accords, brands, perfumers, reviews & charts; hosted OAuth.",
+  "title": "Noteboxd Perfume MCP",
+  "description": "Search perfumes, notes, accords, brands, perfumers, reviews and charts. Local REST and hosted OAuth.",
   "repository": {
     "url": "https://github.com/Noteboxd/mcp",
     "source": "github"
